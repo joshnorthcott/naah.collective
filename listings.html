@@ -359,9 +359,9 @@ footer { background: var(--black); padding: 4rem 3rem 2rem; }
 .lang button[aria-pressed="true"] { background: var(--gold); color: var(--black); }
 .mobile-menu .lang { margin-top: 1.25rem; align-self: flex-start; }
 /* ── SOLD LISTINGS ── */
-.property-card[data-status="sold"] .property-badge { background: var(--deep); color: var(--white); }
-.property-card[data-status="sold"] .property-img img { filter: grayscale(.4) brightness(.93); transition: transform 0.5s, filter 0.4s; }
-.property-card[data-status="sold"]:hover .property-img img { filter: none; }
+.property-card[data-status="sold"] .property-badge, .property-card[data-status="rented"] .property-badge { background: var(--deep); color: var(--white); }
+.property-card[data-status="sold"] .property-img img, .property-card[data-status="rented"] .property-img img { filter: grayscale(.4) brightness(.93); transition: transform 0.5s, filter 0.4s; }
+.property-card[data-status="sold"]:hover .property-img img, .property-card[data-status="rented"]:hover .property-img img { filter: none; }
 .property-sold-note { font-size: 0.95rem; font-weight: 700; color: var(--deep); }
 </style>
 </head>
@@ -412,7 +412,7 @@ footer { background: var(--black); padding: 4rem 3rem 2rem; }
 <button class="filter-btn active" data-en="All" data-es="Todas" data-filter="all" onclick="setFilter(this)">All</button>
 <button class="filter-btn" data-en="For sale" data-es="En venta" data-filter="sale" onclick="setFilter(this)">For sale</button>
 <button class="filter-btn" data-en="For rent" data-es="En renta" data-filter="rent" onclick="setFilter(this)">For rent</button>
-<button class="filter-btn" data-en="Sold" data-es="Vendidas" data-filter="sold" hidden="" id="soldTab" onclick="setFilter(this)">Sold</button>
+<button class="filter-btn" data-en="Sold &amp; rented" data-es="Vendidas y rentadas" data-filter="sold" hidden="" id="soldTab" onclick="setFilter(this)">Sold &amp; rented</button>
 </div>
 <!-- LISTINGS -->
 <div class="listings-wrap">
@@ -717,38 +717,47 @@ function setFilter(btn) {
 window.onNaahLangChange = function() { applyFilter(currentFilter); };
 
 function isSold(c) { return c.dataset.status === 'sold'; }
+function isRented(c) { return c.dataset.status === 'rented'; }
+function isClosed(c) { return isSold(c) || isRented(c); }
 
-// Sold cards go to the end of the grid, after everything available (order otherwise kept).
-(function sortSold() {
+// Sold and rented cards go to the end of the grid, after everything available (order otherwise kept).
+(function sortClosed() {
   const grid = document.getElementById('grid');
   Array.prototype.slice.call(grid.querySelectorAll('.property-card'))
-    .filter(isSold).forEach(c => grid.appendChild(c));
+    .filter(isClosed).forEach(c => grid.appendChild(c));
 })();
+
+function closedText(sold, rented, es) {
+  const parts = [];
+  if (sold) parts.push(sold + (es ? (sold === 1 ? ' vendida' : ' vendidas') : ' sold'));
+  if (rented) parts.push(rented + (es ? (rented === 1 ? ' rentada' : ' rentadas') : ' rented'));
+  return parts.join(' · ');
+}
 
 function applyFilter(type) {
   currentFilter = type;
   const es = document.documentElement.lang === 'es';
   const cards = document.querySelectorAll('.property-card');
-  let shown = 0, avail = 0, sold = 0;
+  let shown = 0, avail = 0, sold = 0, rented = 0;
   cards.forEach(c => {
-    const s = isSold(c);
-    if (s) sold++; else avail++;
+    const closed = isClosed(c);
+    if (isSold(c)) sold++; else if (isRented(c)) rented++; else avail++;
     const match = type === 'all' ? true
-                : type === 'sold' ? s
-                : (!s && c.dataset.type === type);
+                : type === 'sold' ? closed
+                : (!closed && c.dataset.type === type);
     c.hidden = !match;
     if (match) shown++;
   });
   const tab = document.getElementById('soldTab');
-  if (tab) tab.hidden = sold === 0;
+  if (tab) tab.hidden = sold + rented === 0;
   document.getElementById('empty').hidden = shown > 0;
   let txt;
   if (shown === 0) txt = '';
-  else if (type === 'all' && sold > 0)
+  else if (type === 'all' && sold + rented > 0)
     txt = avail + (es ? (avail === 1 ? ' disponible' : ' disponibles') : ' available') + ' · ' +
-          sold + (es ? (sold === 1 ? ' vendida' : ' vendidas') : ' sold');
+          closedText(sold, rented, es);
   else if (type === 'sold')
-    txt = shown + (es ? (shown === 1 ? ' vendida' : ' vendidas') : ' sold');
+    txt = closedText(sold, rented, es);
   else
     txt = shown + (shown === 1 ? (es ? ' propiedad' : ' property') : (es ? ' propiedades' : ' properties'));
   document.getElementById('count').textContent = txt;
