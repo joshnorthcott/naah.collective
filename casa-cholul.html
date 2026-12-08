@@ -3,12 +3,12 @@
 <head>
 <title>Casa Cholul — Naah Collective</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="description" content="A three-bedroom house in Cholul with a large garden, covered terrace and chukum pool, freshly painted and waterproofed. $21,500 MXN per month.">
+<meta name="description" content="A three-bedroom house in Cholul with a large garden, covered terrace and chukum pool, freshly painted and waterproofed.">
 <link rel="canonical" href="https://naahcollective.com/casa-cholul.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Naah Collective">
 <meta property="og:title" content="Casa Cholul">
-<meta property="og:description" content="A three-bedroom house in Cholul with a large garden, covered terrace and chukum pool, freshly painted and waterproofed. $21,500 MXN per month.">
+<meta property="og:description" content="A three-bedroom house in Cholul with a large garden, covered terrace and chukum pool, freshly painted and waterproofed.">
 <meta property="og:url" content="https://naahcollective.com/casa-cholul.html">
 <meta property="og:image" content="https://naahcollective.com/og-casa-cholul.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Casa Cholul">
-<meta name="twitter:description" content="A three-bedroom house in Cholul with a large garden, covered terrace and chukum pool, freshly painted and waterproofed. $21,500 MXN per month.">
+<meta name="twitter:description" content="A three-bedroom house in Cholul with a large garden, covered terrace and chukum pool, freshly painted and waterproofed.">
 <meta name="twitter:image" content="https://naahcollective.com/og-casa-cholul.jpg">
 <!-- /og -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}
@@ -230,6 +230,14 @@ footer a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(-
   .price-wrap{text-align:left; margin-left:0}
   .cta{padding:56px 0}
 }
+/* ── SOLD (mark_sold.py) ── */
+.sold-banner{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; background:#1F3B34;
+  color:#FAFAF8; padding:11px 18px; margin:22px 0 0; font-size:13px; line-height:1.5}
+.sold-banner .sold-tag{font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#E1C790}
+.sold-banner a{color:#FAFAF8; text-decoration:none; border-bottom:1px solid rgba(250,250,248,.45); margin-left:auto}
+.sold-banner a:hover{border-bottom-color:#E1C790}
+.head .sold-banner{margin:0 0 26px}
+@media(max-width:560px){ .sold-banner a{margin-left:0} }
 </style>
 
 
@@ -290,15 +298,16 @@ footer a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(-
 </div>
 
 <div class="shell">
+  <div class="sold-banner"><span class="sold-tag" data-en="Rented" data-es="Rentada">Rented</span><span data-en="This property has been rented through Naah Collective." data-es="Esta propiedad se rentó a través de Naah Collective.">This property has been rented through Naah Collective.</span><a href="listings.html" data-en="See what is available →" data-es="Ve lo que está disponible →">See what is available →</a></div>
   <div class="title">
     <div>
-      <p class="eyebrow" data-en="House for rent · Cholul" data-es="Casa en renta · Cholul">House for rent · Cholul</p>
+      <p class="eyebrow" data-en="House · Cholul" data-es="Casa · Cholul">House · Cholul</p>
       <h1>Casa Cholul</h1>
       <p class="place" data-en="North-east Mérida, Yucatán" data-es="Noreste de Mérida, Yucatán">North-east Mérida, Yucatán</p>
     </div>
     <div class="price-wrap">
-      <div class="price">$21,500 MXN</div>
-      <div class="price-note" data-en="Per month · unfurnished · 1-year minimum" data-es="Mensual · sin amueblar · contrato mínimo de 1 año">Per month · unfurnished · 1-year minimum</div>
+      <div class="price"><span data-en="Rented" data-es="Rentada">Rented</span></div>
+      <div class="price-note" data-en="Rented by Naah Collective" data-es="Rentada por Naah Collective">Rented by Naah Collective</div>
     </div>
   </div>
 
@@ -396,15 +405,6 @@ footer a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(-
         <li data-en="Electric gate, covered garage for two cars" data-es="Portón eléctrico y cochera techada para dos autos">Electric gate, covered garage for two cars</li>
       </ul>
 
-      <h2 class="sec" data-en="Rental terms" data-es="Condiciones de renta">Rental terms</h2>
-      <ul class="terms">
-        <li><span data-en="Monthly rent" data-es="Renta mensual">Monthly rent</span><b class="num">$21,500 MXN</b></li>
-        <li><span data-en="Minimum contract" data-es="Contrato mínimo">Minimum contract</span><b data-en="1 year" data-es="1 año">1 year</b></li>
-        <li><span data-en="With a guarantor (aval)" data-es="Con aval">With a guarantor (aval)</span><b data-en="1 month's deposit + legal fees" data-es="1 mes de depósito + honorarios legales">1 month's deposit + legal fees</b></li>
-        <li><span data-en="Without a guarantor" data-es="Sin aval">Without a guarantor</span><b data-en="2 months' deposit" data-es="2 meses de depósito">2 months' deposit</b></li>
-        <li><span data-en="On signing" data-es="A la firma">On signing</span><b data-en="First month's rent" data-es="Primer mes de renta">First month's rent</b></li>
-        <li><span data-en="Furnishing" data-es="Mobiliario">Furnishing</span><b data-en="Unfurnished" data-es="Sin amueblar">Unfurnished</b></li>
-      </ul>
 
       <h2 class="sec">Cholul</h2>
       <p data-en="Cholul sits just outside the Periférico on Mérida's north-east side — an old village whose square and church are still at its heart, now ringed by quiet residential streets. It keeps a calmer pace than the city while staying close to it: Altabrisa, Gran Plaza and the hospitals and schools of the north are a short drive back across the ring road, and the Progreso highway is within easy reach for weekends on the coast."
@@ -440,16 +440,13 @@ footer a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(-
 
 <section class="cta">
   <div class="cta-inner">
-    <h2 data-en="Arrange a viewing" data-es="Agenda una visita">Arrange a viewing</h2>
-    <p data-en="We show Casa Cholul by appointment, in person or over video for tenants arriving from outside Mérida."
-       data-es="Mostramos Casa Cholul con cita previa, en persona o por videollamada para quienes llegan de fuera de Mérida.">We show Casa Cholul by appointment, in person or over video for tenants arriving from outside Mérida.</p>
+    <h2 data-en="Looking for something similar?" data-es="¿Buscas algo similar?">Looking for something similar?</h2>
+    <p data-en="This property has been rented. We have others across Mérida and the surrounding area, to rent and to buy — tell us what you are looking for." data-es="Esta propiedad ya se rentó. Tenemos otras en Mérida y sus alrededores, en renta y en venta — cuéntanos qué buscas.">This property has been rented. We have others across Mérida and the surrounding area, to rent and to buy — tell us what you are looking for.</p>
     <p><strong style="font-weight:500">Josh Northcott</strong> · Naah Collective · Mérida</p>
     <div class="actions">
       <a class="btn solid" href="https://wa.me/529993355302">WhatsApp</a>
       <a class="btn" href="mailto:josh@naahcollective.com?subject=Casa%20Cholul" data-en="Email us" data-es="Escríbenos">Email us</a>
     </div>
-    <p class="fideicomiso" data-en="Rental terms: $21,500 MXN per month on a minimum one-year contract, and the house is offered unfurnished. With a guarantor (aval), you pay one month's deposit, the first month's rent and the legal fees for the contract. Without a guarantor, the deposit is two months. We will send the full list of documents required before you view."
-       data-es="Condiciones de renta: $21,500 MXN mensuales con contrato mínimo de un año; la casa se entrega sin amueblar. Con aval, se cubre un mes de depósito, el primer mes de renta y los honorarios legales del contrato. Sin aval, el depósito es de dos meses. Enviamos la lista completa de documentos antes de la visita.">Rental terms: $21,500 MXN per month on a minimum one-year contract, and the house is offered unfurnished. With a guarantor (aval), you pay one month's deposit, the first month's rent and the legal fees for the contract. Without a guarantor, the deposit is two months. We will send the full list of documents required before you view.</p>
   </div>
 </section>
 
