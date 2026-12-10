@@ -776,5 +776,35 @@ window.addEventListener('scroll', () => {
   setLang(saved === "es" ? "es" : "en");
 })();
 </script>
+<script>
+/* naah-lang-url — language from the URL, so a copied link keeps its language */
+(function(){
+  function val(b){ return b.getAttribute('data-lang') || (b.dataset && b.dataset.lang); }
+  function btn(l){ return document.querySelector('.lang button[data-lang="' + l + '"]'); }
+  function current(){
+    var p = document.querySelector('.lang button[aria-pressed="true"]');
+    if (p) return val(p);
+    return document.documentElement.lang === 'es' ? 'es' : 'en';
+  }
+  try {
+    var want = new URLSearchParams(location.search).get('lang');
+    if ((want === 'es' || want === 'en') && want !== current()) {
+      var b = btn(want);
+      if (b) b.click();
+    }
+  } catch (e) {}
+  var all = document.querySelectorAll('.lang button');
+  for (var i = 0; i < all.length; i++) {
+    all[i].addEventListener('click', function(){
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('lang', val(this));
+        history.replaceState(null, '', u);
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
